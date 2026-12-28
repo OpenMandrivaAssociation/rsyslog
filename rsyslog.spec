@@ -24,35 +24,24 @@ Source10:	06_snmp.conf
 Source11:	sysklogd.conf
 Source12:	07_rsyslog.log
 Patch0:		rsyslog-5.8.12-systemd.patch
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	java-rpmbuild
+BuildRequires:	make
 BuildRequires:	krb5-devel
 BuildRequires:	mysql-devel
 BuildRequires:	mysql-static-devel
 BuildRequires:	libdbi-devel
-BuildRequires:	libtool
 BuildRequires:	mysql-devel >= 4.0
 BuildRequires:	net-snmp-devel
 BuildRequires:	pkgconfig
 BuildRequires:	postgresql-devel
 BuildRequires:	relp-devel
 BuildRequires:	zlib-devel
-%if %{_with_systemd}
-BuildRequires:	systemd-units
-%endif
 Requires:	logrotate
 Provides:	syslog-daemon
 Requires(post):	/sbin/chkconfig
 Requires(post):	coreutils
-%if %{_with_systemd}
-Requires(post):	systemd-units
-Requires(post):	systemd-sysvinit
-Requires(preun):	systemd-units
-Requires(postun):	systemd-units
-%endif
 Requires(post):	rpm-helper
 Requires(preun):	rpm-helper
 # Nothing requires sysklogd
