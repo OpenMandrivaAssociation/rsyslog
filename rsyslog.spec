@@ -26,6 +26,7 @@ Source12:	07_rsyslog.log
 Patch0:		rsyslog-5.8.12-systemd.patch
 BuildRequires:	slibtool
 BuildRequires:	autoconf
+BuildRequires:	autoconf-archive
 BuildRequires:	automake
 BuildRequires:	make
 BuildRequires:	krb5-devel
