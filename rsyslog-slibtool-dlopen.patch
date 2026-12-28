@@ -1,0 +1,11 @@
+--- a/configure.ac	2026-12-29 00:34:40.369112144 +0100
++++ b/configure.ac	2026-12-29 00:34:40.369290107 +0100
+@@ -49,6 +49,8 @@
+ # AIXPORT START: enable dlopen
+ if test "$unamestr" = "AIX"; then
+ 	AC_LIBTOOL_DLOPEN
++	# Bash 5.3 rejects an empty then-body. slibtool defines AC_LIBTOOL_DLOPEN as empty.
++	:
+ fi
+ # AIXPORT end
+ AC_PROG_LIBTOOL

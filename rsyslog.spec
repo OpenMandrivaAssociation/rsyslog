@@ -24,6 +24,7 @@ Source10:	06_snmp.conf
 Source11:	sysklogd.conf
 Source12:	07_rsyslog.log
 Patch0:		rsyslog-5.8.12-systemd.patch
+Patch1:		rsyslog-slibtool-dlopen.patch
 BuildRequires:	slibtool
 BuildRequires:	autoconf
 BuildRequires:	autoconf-archive
@@ -169,6 +170,7 @@ cp %{SOURCE11} Mandriva/syslog.conf
 cp %{SOURCE12} Mandriva/rsyslog.log
 
 %patch -P0 -p1 -b .systemd
+%patch -P1 -p1
 
 %build
 %if %mdkver >= 201200
