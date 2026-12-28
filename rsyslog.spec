@@ -5,7 +5,7 @@
 
 Summary:	Enhanced system logging and kernel message trapping daemons
 Name:		rsyslog
-Version:	8.2606.0
+Version:	8.2612.1
 Release:	1
 License:	GPLv3
 Group:		System/Kernel and hardware
