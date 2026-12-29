@@ -188,9 +188,6 @@ cp %{SOURCE12} Mandriva/rsyslog.log
 %endif
 
 %configure2_5x \
-%if %{_with_systemd}
-    --with-systemdsystemunitdir=%{_unitdir} \
-%endif
     --disable-static \
     --sbindir=/sbin \
     --enable-largefile \
@@ -231,8 +228,14 @@ install -p -m 644 Mandriva/rsyslog.log %{buildroot}%{_sysconfdir}/logrotate.d/rs
 install -p -m 644 Mandriva/rsyslog.sysconfig %{buildroot}/%{_sysconfdir}/sysconfig/rsyslog
 install -p -m 644 Mandriva/*_*.conf %{buildroot}%{_sysconfdir}/rsyslog.d/
 
-#get rid of *.la
-rm %{buildroot}/%{_libdir}/rsyslog/*.la
+# 8.2612.1 no longer installs a unit. The patched service file is the one we ship.
+%if %{_with_systemd}
+install -d %{buildroot}%{_unitdir}
+sed 's|@sbindir@|/sbin|' rsyslog.service.in > %{buildroot}%{_unitdir}/rsyslog.service
+%endif
+
+# slibtool installs the modules without libtool archives.
+rm -f %{buildroot}/%{_libdir}/rsyslog/*.la
 
 # cleanup
 rm -f %{buildroot}%{_libdir}/rsyslog/imtemplate.so
@@ -398,6 +401,7 @@ fi
 %{_libdir}/rsyslog/omgssapi.so
 %{_libdir}/rsyslog/imgssapi.so
 %{_libdir}/rsyslog/lmgssutil.so
+%{_libdir}/rsyslog/lmnsd_gssapi.so
 
 %files relp
 %config(noreplace) %{_sysconfdir}/rsyslog.d/*_relp.conf
