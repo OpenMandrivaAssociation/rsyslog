@@ -382,7 +382,8 @@ fi
 %{_libdir}/rsyslog/omtesting.so
 %{_libdir}/rsyslog/ommail.so
 %{_libdir}/rsyslog/omruleset.so
-%dir %{_docdir}/%{name}
+# %doc already owns this directory. Listing it again fails with
+# "File listed twice: /usr/share/doc/rsyslog".
 %{_docdir}/%{name}/COPYING.BSD-3-Clause
 %{_mandir}/*/*
 
