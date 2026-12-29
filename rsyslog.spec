@@ -41,6 +41,11 @@ BuildRequires:	pkgconfig(uuid)
 BuildRequires:	pkgconfig(libgcrypt)
 BuildRequires:	pkgconfig(gpg-error)
 BuildRequires:	pkgconfig(libsystemd)
+# impstats-push and fmhttp are enabled by default.
+BuildRequires:	pkgconfig(libcurl)
+BuildRequires:	pkgconfig(libprotobuf-c)
+BuildRequires:	pkgconfig(snappy)
+BuildRequires:	/usr/bin/protoc-c
 BuildRequires:	mysql-devel >= 4.0
 BuildRequires:	net-snmp-devel
 BuildRequires:	pkgconfig
@@ -56,6 +61,8 @@ Requires(preun):	rpm-helper
 # Nothing requires sysklogd
 #Provides:	sysklogd = 1.4.5-5
 Obsoletes:	sysklogd < 1.5-5
+# 8.2612.1 ships Sphinx sources instead of the old prebuilt HTML tree.
+Obsoletes:	%{name}-docs < 8.2612.1-1
 Conflicts:	logrotate < 3.5.2
 #Conflicts:	sysklogd
 Conflicts:	syslog-ng
@@ -152,13 +159,6 @@ SNMP support to rsyslog.
 
  o omsnmp.so - This module sends an snmp trap.
 
-%package docs
-Summary:	HTML documentation for rsyslog
-Group:		System/Kernel and hardware
-
-%description docs
-This package contains the HTML documentation for rsyslog.
-
 %prep
 %setup -q
 
@@ -207,7 +207,9 @@ cp %{SOURCE12} Mandriva/rsyslog.log
     --enable-mail \
     --enable-relp \
     --enable-imfile \
-    --enable-imtemplate
+    --enable-imtemplate \
+    --enable-omruleset \
+    --disable-omkinesis
 
 %make
 
@@ -233,11 +235,6 @@ rm %{buildroot}/%{_libdir}/rsyslog/*.la
 
 # cleanup
 rm -f %{buildroot}%{_libdir}/rsyslog/imtemplate.so
-
-# fix html docs
-rm -rf html_docs; mkdir -p html_docs
-cp doc/*.html doc/*.jpg html_docs/
-chmod 644 html_docs/*
 
 # (bor) rsyslog.socket conflicts with syslog.socket for the /dev/log
 rm -f %{buildroot}/lib/systemd/system/rsyslog.socket
@@ -345,7 +342,7 @@ fi
 
 %files
 %defattr(-,root,root)
-%doc AUTHORS ChangeLog README  doc/rsyslog-example.conf
+%doc AUTHORS ChangeLog README doc/source/configuration/rsyslog-example.conf
 %config(noreplace) %{_sysconfdir}/rsyslog.conf
 %config(noreplace) %{_sysconfdir}/syslog.conf
 %config(noreplace) %{_sysconfdir}/sysconfig/rsyslog
@@ -369,17 +366,24 @@ fi
 %{_libdir}/rsyslog/lmnetstrms.so
 %{_libdir}/rsyslog/lmnsd_ptcp.so
 %{_libdir}/rsyslog/lmregexp.so
-%{_libdir}/rsyslog/lmstrmsrv.so
 %{_libdir}/rsyslog/lmtcpclt.so
 %{_libdir}/rsyslog/lmzlibw.so
 %{_libdir}/rsyslog/lmtcpsrv.so
+%{_libdir}/rsyslog/lmcry_gcry.so
+%{_libdir}/rsyslog/fmhash.so
+%{_libdir}/rsyslog/fmhttp.so
+%{_libdir}/rsyslog/impstats.so
+%{_libdir}/rsyslog/mmexternal.so
+%{_libdir}/rsyslog/mmleefparse.so
 %{_libdir}/rsyslog/omtesting.so
 %{_libdir}/rsyslog/ommail.so
 %{_libdir}/rsyslog/omruleset.so
+%dir %{_docdir}/%{name}
+%{_docdir}/%{name}/COPYING.BSD-3-Clause
 %{_mandir}/*/*
 
 %files mysql
-%doc plugins/ommysql/createDB.sql plugins/ommysql/contrib/delete_mysql
+%doc plugins/ommysql/createDB.sql
 %config(noreplace) %{_sysconfdir}/rsyslog.d/*_mysql.conf
 %{_libdir}/rsyslog/ommysql.so
 
@@ -406,10 +410,6 @@ fi
 %files snmp
 %config(noreplace) %{_sysconfdir}/rsyslog.d/*_snmp.conf
 %{_libdir}/rsyslog/omsnmp.so
-
-%files docs
-%doc html_docs/*
-
 
 %changelog
 * Sun Jul 08 2012 Tomasz Pawel Gajc <tpg@mandriva.org> 5.8.12-1
