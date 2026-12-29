@@ -36,6 +36,11 @@ BuildRequires:	mysql-static-devel
 BuildRequires:	libdbi-devel
 BuildRequires:	pkgconfig(libestr)
 BuildRequires:	pkgconfig(libfastjson)
+BuildRequires:	pkgconfig(yaml-0.1)
+BuildRequires:	pkgconfig(uuid)
+BuildRequires:	pkgconfig(libgcrypt)
+BuildRequires:	pkgconfig(gpg-error)
+BuildRequires:	pkgconfig(libsystemd)
 BuildRequires:	mysql-devel >= 4.0
 BuildRequires:	net-snmp-devel
 BuildRequires:	pkgconfig
