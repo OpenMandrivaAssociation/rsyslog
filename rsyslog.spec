@@ -45,7 +45,8 @@ BuildRequires:	pkgconfig(libsystemd)
 BuildRequires:	pkgconfig(libcurl)
 BuildRequires:	pkgconfig(libprotobuf-c)
 BuildRequires:	pkgconfig(snappy)
-BuildRequires:	/usr/bin/protoc-c
+# /usr/bin/protoc-c is not a repository provide, so builddep cannot see the path.
+BuildRequires:	protobuf-c
 BuildRequires:	mysql-devel >= 4.0
 BuildRequires:	net-snmp-devel
 BuildRequires:	pkgconfig
