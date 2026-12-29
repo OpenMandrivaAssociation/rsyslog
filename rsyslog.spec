@@ -34,6 +34,8 @@ BuildRequires:	krb5-devel
 BuildRequires:	mysql-devel
 BuildRequires:	mysql-static-devel
 BuildRequires:	libdbi-devel
+BuildRequires:	pkgconfig(libestr)
+BuildRequires:	pkgconfig(libfastjson)
 BuildRequires:	mysql-devel >= 4.0
 BuildRequires:	net-snmp-devel
 BuildRequires:	pkgconfig
