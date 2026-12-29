@@ -55,7 +55,8 @@ BuildRequires:	relp-devel
 BuildRequires:	zlib-devel
 Requires:	logrotate
 Provides:	syslog-daemon
-Requires(post):	/sbin/chkconfig
+# Cooker chkconfig no longer ships /sbin/chkconfig. The systemd build
+# does not install the SysV script, so rpm-helper never calls it.
 Requires(post):	coreutils
 Requires(post):	rpm-helper
 Requires(preun):	rpm-helper
